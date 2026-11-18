@@ -1,0 +1,8 @@
+{
+  "name": "ÍCARO · Terminal de control",
+  "short_name": "ÍCARO",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#02070b",
+  "theme_color": "#091622"
+}

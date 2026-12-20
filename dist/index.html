@@ -502,15 +502,14 @@
             </svg>
           </div>
           <h2 tabindex="-1">Terminal disponible</h2>
-          <p class="desc">Se requiere instalar la terminal de control para continuar con la investigación del expediente <b>20.10.2026</b>.</p>
+          <p class="desc">La terminal de control todavía no está disponible para este expediente. El acceso se habilitará cuando la investigación esté preparada.</p>
           <button class="install-btn" id="installBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/>
+              <circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>
             </svg>
-            Instalar terminal Ícaro
+            Acceso pendiente
           </button>
-          <p class="install-note">Instalación segura desde el navegador · Sin Google Play</p>
-          <button class="manual-btn" id="manualBtn" type="button">¿No se instala sola? Ver cómo hacerlo</button>
+          <p class="install-note">La descarga se habilitará cuando se conceda el acceso</p>
           <p class="install-status" id="installStatus" role="status" aria-live="polite"></p>
         </div>
       </div>
@@ -611,32 +610,8 @@
   /* ---------- instalación de la terminal ---------- */
   var installBtn = document.getElementById('installBtn');
   var installStatus = document.getElementById('installStatus');
-  var deferredPrompt = null;
-
-  window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault();
-    deferredPrompt = e;
-  });
-  window.addEventListener('appinstalled', function(){
-    deferredPrompt = null;
-    installStatus.textContent = 'Terminal instalada. Agente 001, la investigación puede continuar.';
-  });
-
   installBtn.addEventListener('click', function(){
-    if (deferredPrompt) {
-      /* API de instalación PWA del navegador (no es un diálogo de ventana) */
-      deferredPrompt['prompt']();
-      deferredPrompt.userChoice.then(function(choice){
-        if (choice.outcome === 'accepted') {
-          installStatus.textContent = 'Instalando la terminal ÍCARO…';
-        } else {
-          installStatus.textContent = 'Instalación cancelada. Puedes intentarlo de nuevo cuando quieras.';
-        }
-        deferredPrompt = null;
-      });
-    } else {
-      openSheet();
-    }
+    installStatus.textContent = 'Acceso todavía no concedido. Recibirás la descarga cuando la terminal esté disponible.';
   });
 
   /* ---------- hoja manual ---------- */
@@ -654,7 +629,6 @@
     backdrop.setAttribute('aria-hidden','true');
     installBtn.focus();
   }
-  document.getElementById('manualBtn').addEventListener('click', openSheet);
   document.getElementById('sheetClose').addEventListener('click', closeSheet);
   backdrop.addEventListener('click', function(e){
     if (e.target === backdrop) closeSheet();
